@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env
+.env.local
+*.db
+*.db-journal
+data/
+attachments/
+test-results/
+playwright-report/

@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: mailtrial
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/mailtrial.db
+      ATTACHMENTS_PATH: /data/attachments
+    volumes:
+      - mailtrial-data:/data
+    restart: unless-stopped
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run --token ${TUNNEL_TOKEN}
+    profiles:
+      - tunnel
+    restart: unless-stopped
+
+volumes:
+  mailtrial-data:
