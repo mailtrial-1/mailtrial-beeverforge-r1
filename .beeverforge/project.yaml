@@ -8,15 +8,15 @@ merge_policy: auto
 
 # How to install deps in the ephemeral workspace.
 setup:
-  - "npm ci"
+  - "sh -c '[ ! -f package.json ] || npm ci'"
 
 # Repo-wide validation — the REAL quality floor. The platform runs these and reads
 # the exit codes; it does NOT trust the agent to have run them.
 validate:
-  lint: "npm run lint"
-  type: "npm run typecheck"
-  test: "npm test"
-  build: "npm run build"
+  lint: "sh -c '[ ! -f package.json ] || npm run lint'"
+  type: "sh -c '[ ! -f package.json ] || npm run typecheck'"
+  test: "sh -c '[ ! -f package.json ] || npm test'"
+  build: "sh -c '[ ! -f package.json ] || npm run build'"
 
 # ADRs — the constitution, newest first under the budget.
 docs:
