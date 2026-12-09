@@ -1,0 +1,34 @@
+# .beeverforge/project.yaml — MailTrial's plug into the platform contract.
+# The framework knows nothing about this project except what is declared here.
+version: 1
+base_branch: main
+
+# Autonomy at merge: "human" = bot opens the PR, a human merges.
+merge_policy: auto
+
+# How to install deps in the ephemeral workspace.
+setup:
+  - "npm ci"
+
+# Repo-wide validation — the REAL quality floor. The platform runs these and reads
+# the exit codes; it does NOT trust the agent to have run them.
+validate:
+  lint: "npm run lint"
+  type: "npm run typecheck"
+  test: "npm test"
+  build: "npm run build"
+
+# ADRs — the constitution, newest first under the budget.
+docs:
+  constraints: docs/adr/**
+
+# Components are declared only for risk zones. The provisioning/teardown scripts
+# (§7) touch Cloudflare DNS, the tunnel and Mailtrap — infra and secrets — so they
+# get a stronger human gate.
+components:
+  provisioning:
+    path: "provision/**"
+    stack: node
+    risk: high
+
+max_cost_usd: 45
